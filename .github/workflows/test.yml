@@ -18,16 +18,4 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Install from this checkout and test
-        run: |
-          if ! command -v brew; then
-            [ -x /home/linuxbrew/.linuxbrew/bin/brew ] ||
-              NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          fi
-          git checkout -B main
-          brew tap shaunmalti/tap-pds "$PWD"
-          brew trust --formula shaunmalti/tap-pds/pds
-          brew audit --strict --online shaunmalti/tap-pds/pds
-          brew install shaunmalti/tap-pds/pds
-          brew test shaunmalti/tap-pds/pds
+      - run: bash scripts/test.sh

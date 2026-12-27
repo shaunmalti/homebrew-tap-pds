@@ -1,0 +1,69 @@
+# Once a day, or by hand from the Actions tab: if pds has a newer release, test
+# the updated formula on every platform, then commit it.
+name: Update
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: update-${{ github.ref }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.update.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 scripts/update.py)
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: steps.update.outputs.version != ''
+        with:
+          name: formula
+          path: Formula/pds.rb
+
+  test:
+    needs: check
+    if: needs.check.outputs.version != ''
+    strategy:
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula
+          path: Formula
+      - run: bash scripts/test.sh
+
+  commit:
+    needs: [check, test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: formula
+          path: Formula
+      - env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update pds to $VERSION" Formula/pds.rb
+          git push origin "HEAD:$GITHUB_REF_NAME"
