@@ -1,7 +1,6 @@
 class Pds < Formula
   desc "Search Markdown notes by keyword and meaning, fully local"
   homepage "https://github.com/shaunmalti/pds"
-  version "0.1.0"
   license "MIT"
 
   on_macos do
