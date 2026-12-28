@@ -8,19 +8,19 @@ class Pds < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.1.0/pds-v0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "849039422fd00b81601e002d5b418dc6918e242f27309e8728b2019c522c0da2"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "64be1ca5c0357944d541cadf69ef7ca19d5c65b575fbd7ce79d27cec6094b04d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.1.0/pds-v0.1.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "346758bbfb6a05bf227651e957c225234c6571af3a22dfe301b2ebd9cb7357a6"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "3c7ac7753500a1341481e96963eb3064009c62a80c0196cf390200c75a6fdbfe"
     end
     on_intel do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.1.0/pds-v0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "df1033707b86cf2fa383687e8c84af367da5eea0f71db10805e2315ce08339b8"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "efa8a7f38b56ee3b98efaf9922e952858da020c2ad6a0b39e5cbf221c4dfa2f7"
     end
   end
 
