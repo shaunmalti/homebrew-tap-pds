@@ -1,5 +1,5 @@
 class Pds < Formula
-  desc "Search Markdown notes by keyword and meaning, fully local"
+  desc "Search your notes by keyword and meaning, fully local"
   homepage "https://github.com/shaunmalti/pds"
   license "MIT"
 
@@ -8,19 +8,19 @@ class Pds < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "64be1ca5c0357944d541cadf69ef7ca19d5c65b575fbd7ce79d27cec6094b04d"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.3.0/pds-v0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "a545ec0adcdc4dfe86a68f05af594bc65127fe1e5b0ba3deeb3072baac5b0c51"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "3c7ac7753500a1341481e96963eb3064009c62a80c0196cf390200c75a6fdbfe"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.3.0/pds-v0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "c4e0c8b67dd60319a06008012ca5e5406ff6fc0a558ec0f4e005ea8d6cdfd57c"
     end
     on_intel do
-      url "https://github.com/shaunmalti/pds/releases/download/v0.2.0/pds-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "efa8a7f38b56ee3b98efaf9922e952858da020c2ad6a0b39e5cbf221c4dfa2f7"
+      url "https://github.com/shaunmalti/pds/releases/download/v0.3.0/pds-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "f32ae968f053cf96e3ac403343aa2985606334ac2da2a2b541d25771c9e3ea4e"
     end
   end
 
@@ -32,8 +32,11 @@ class Pds < Formula
 
   def caveats
     <<~EOS
-      Add a folder of Markdown notes to get started:
+      Add a folder of notes to get started:
         pds --add ~/notes
+
+      pds searches Markdown files. To search LaTeX, reStructuredText, Org or
+      plain text as well, see: pds --types
 
       For the pdo and pdi commands, add this to ~/.zshrc or ~/.bashrc:
         source #{opt_pkgshare}/pds.sh
